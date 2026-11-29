@@ -87,7 +87,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview
 window.addEventListener('blur',stopPreview);
 for(const trigger of document.querySelectorAll('[data-film]')){
  trigger.addEventListener('pointerenter',event=>{
-  if(event.pointerType==='touch'||player.open||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!trigger.querySelector('img')||event.pointerType==='touch'||player.open||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   stopPreview();
   previewOwner=trigger;
   const surface=trigger.querySelector('.cover')||trigger;
